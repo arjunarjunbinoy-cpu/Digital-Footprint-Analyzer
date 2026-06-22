@@ -1,0 +1,26 @@
+Flask==2.3.0
+opencv-python
+Pillow
+pytesseract
+pyspellchecker
+scikit-learn
+
+# PaddleOCR (Optional - for enhanced accuracy)
+# CPU version (default):
+paddlepaddle>=2.5.0
+paddleocr>=2.7.0
+
+# GPU version (if you have CUDA installed, comment out CPU version above and use):
+# paddlepaddle-gpu>=2.5.0
+# paddleocr>=2.7.0
+pyspellchecker==0.7.2
+Werkzeug==3.0.1
+numpy==1.24.3
+scikit-learn==1.3.0
+
+# Advanced OCR Pipeline (Optional - for maximum accuracy)
+# Uncomment below if you want to use the advanced OCR engine
+# Note: PyTorch is ~2GB download
+# torch>=2.0.0
+# torchvision>=0.15.0
+# transformers>=4.30.0

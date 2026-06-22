@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Footprint Analyzer - AI/ML</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='ml_style.css') }}">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>🔍 Digital Footprint Analyzer</h1>
+                <p class="subtitle">AI-Powered Privacy Risk Assessment</p>
+                <div class="ai-badges">
+                    <span class="badge">🤖 Machine Learning</span>
+                    <span class="badge">👁️ Computer Vision</span>
+                    <span class="badge">📊 Risk Analysis</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Input Section -->
+            <section class="input-section">
+                <div class="card">
+                    <h2>📤 Upload & Analyze</h2>
+                    <form id="analyzerForm" enctype="multipart/form-data">
+                        <!-- Image Upload -->
+                        <div class="upload-area" id="uploadArea">
+                            <input type="file" id="imageInput" name="image" accept="image/*" hidden>
+                            <div class="upload-content">
+                                <div class="upload-icon">📷</div>
+                                <p class="upload-text">Drop image here or click to upload</p>
+                                <p class="upload-hint">PNG, JPG, JPEG, GIF, BMP (Max 16MB)</p>
+                            </div>
+                            <div id="imagePreview" class="image-preview" style="display: none;">
+                                <img id="previewImg" src="" alt="Preview">
+                                <button type="button" class="remove-btn" id="removeImage">✕</button>
+                            </div>
+                        </div>
+
+                        <!-- Text Input -->
+                        <div class="form-group">
+                            <label for="textInput">📝 Additional Text (Optional)</label>
+                            <textarea id="textInput" name="text" rows="6"
+                                placeholder="Enter text containing personal information to analyze for privacy risks..."></textarea>
+                        </div>
+
+                        <!-- OCR Engine (always unified - all engines combined) -->
+                        <input type="hidden" name="ocr_engine" value="unified">
+                        <div class="engines-badge">
+                            <span class="engine-tag">⚡ Tesseract</span>
+                            <span class="engine-plus">+</span>
+                            <span class="engine-tag">🌏 EasyOCR</span>
+                            <span class="engine-plus">+</span>
+                            <span class="engine-tag">🤖 TrOCR</span>
+                            <span class="engine-label">All engines run automatically for best accuracy</span>
+                        </div>
+
+                        <!-- Analyze Button -->
+                        <button type="submit" class="btn-primary" id="analyzeBtn">
+                            <span class="btn-icon">🚀</span>
+                            Analyze Now
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Loading State -->
+            <section id="loadingSection" class="loading-section" style="display: none;">
+                <div class="card">
+                    <div class="loading-spinner"></div>
+                    <h3>🔬 Analyzing with AI...</h3>
+                    <div class="loading-steps">
+                        <div class="step active" id="step1">
+                            <span class="step-icon">📐</span>
+                            <span class="step-text">Preprocessing image...</span>
+                        </div>
+                        <div class="step" id="step2">
+                            <span class="step-icon">👤</span>
+                            <span class="step-text">Detecting faces...</span>
+                        </div>
+                        <div class="step" id="step3">
+                            <span class="step-icon">📝</span>
+                            <span class="step-text">Extracting text (OCR)...</span>
+                        </div>
+                        <div class="step" id="step4">
+                            <span class="step-icon">🤖</span>
+                            <span class="step-text">Analyzing with ML model...</span>
+                        </div>
+                        <div class="step" id="step5">
+                            <span class="step-icon">⚖️</span>
+                            <span class="step-text">Calculating risk scores...</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section id="resultsSection" class="results-section" style="display: none;">
+                <!-- Overall Risk Card -->
+                <div class="card risk-card">
+                    <h2>⚡ Overall Risk Assessment</h2>
+                    <div class="risk-meter">
+                        <div class="risk-level" id="overallRiskLevel">MEDIUM</div>
+                        <div class="risk-score">
+                            <span class="score-value" id="overallRiskScore">1.5</span>
+                            <span class="score-max">/3.0</span>
+                        </div>
+                        <div class="risk-bar">
+                            <div class="risk-bar-fill" id="riskBarFill"></div>
+                        </div>
+                    </div>
+                    <div class="risk-summary" id="riskSummary"></div>
+                </div>
+
+                <!-- Detailed Analysis Grid -->
+                <div class="analysis-grid">
+                    <!-- Image Analysis -->
+                    <div class="card analysis-card">
+                        <h3>📸 Image Analysis</h3>
+                        <div class="score-badge" id="imageRiskBadge">MEDIUM</div>
+                        <div class="analysis-details" id="imageDetails">
+                            <!-- Populated by JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- Privacy Risk -->
+                    <div class="card analysis-card">
+                        <h3>🔐 Privacy Risk</h3>
+                        <div class="score-badge" id="privacyRiskBadge">MEDIUM</div>
+                        <div class="analysis-details" id="privacyDetails">
+                            <!-- Populated by JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- Phishing Risk -->
+                    <div class="card analysis-card">
+                        <h3>🎣 Phishing Risk</h3>
+                        <div class="score-badge" id="phishingRiskBadge">LOW</div>
+                        <div class="analysis-details" id="phishingDetails">
+                            <!-- Populated by JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- Reputation Risk -->
+                    <div class="card analysis-card">
+                        <h3>💬 Reputation Risk</h3>
+                        <div class="score-badge" id="reputationRiskBadge">LOW</div>
+                        <div class="analysis-details" id="reputationDetails">
+                            <!-- Populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recommendations -->
+                <div class="card recommendations-card">
+                    <h2>💡 Recommendations</h2>
+                    <div id="recommendationsList" class="recommendations-list">
+                        <!-- Populated by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Detailed Information -->
+                <div class="card detailed-info-card">
+                    <h2>📄 Detailed Analysis Information</h2>
+
+                    <!-- Extracted Text Section -->
+                    <div class="info-section">
+                        <button class="toggle-btn" id="toggleText">
+                            <span class="toggle-icon">▶</span>
+                            <span class="toggle-label">📝 Extracted Text from Image (<span id="textLength">0</span>
+                                characters)</span>
+                        </button>
+                        <div class="collapsible-content" id="extractedTextSection" style="display: none;">
+                            <pre id="extractedTextContent" class="text-content"></pre>
+                        </div>
+                    </div>
+
+                    <!-- PII Breakdown Section -->
+                    <div class="info-section">
+                        <button class="toggle-btn" id="togglePII">
+                            <span class="toggle-icon">▶</span>
+                            <span class="toggle-label">🔍 Detected PII Details</span>
+                        </button>
+                        <div class="collapsible-content" id="piiBreakdownSection" style="display: none;">
+                            <div id="piiBreakdownContent"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- New Analysis Button -->
+                <button class="btn-secondary" id="newAnalysisBtn">
+                    🔄 Analyze Another
+                </button>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Built with ❤️ for AI/ML Education & Cybersecurity Awareness</p>
+            <p class="tech-stack">
+                <span>Flask</span> • <span>OpenCV</span> • <span>Tesseract</span> •
+                <span>scikit-learn</span> • <span>TF-IDF</span> • <span>Logistic Regression</span>
+            </p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='ml_script.js') }}"></script>
+</body>
+
+</html>

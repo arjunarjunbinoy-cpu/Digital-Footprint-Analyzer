@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Footprint Analyzer - AI-Powered Risk Assessment</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <div class="logo-icon">🔍</div>
+                <h1>Digital Footprint Analyzer</h1>
+            </div>
+            <p class="tagline">AI-Powered Privacy, Phishing & Reputation Risk Assessment</p>
+        </header>
+
+        <!-- Upload Section -->
+        <section class="upload-section">
+            <div class="upload-card">
+                <h2>📊 Analyze Your Digital Footprint</h2>
+                <p class="description">
+                    Upload an image (ID card, screenshot, social media post) to analyze privacy risks, phishing vulnerabilities, and reputation threats.
+                </p>
+                
+                <form id="uploadForm" enctype="multipart/form-data">
+                    <div class="upload-area" id="uploadArea">
+                        <div class="upload-icon">📤</div>
+                        <h3>Drop your image here</h3>
+                        <p>or click to browse</p>
+                        <input type="file" id="imageInput" name="image" accept="image/*" hidden>
+                        <button type="button" class="browse-btn" id="browseBtn">Browse Files</button>
+                    </div>
+                    
+                    <div class="selected-file" id="selectedFile" style="display: none;">
+                        <div class="file-preview">
+                            <img id="previewImage" src="" alt="Preview">
+                        </div>
+                        <div class="file-info">
+                            <p id="fileName"></p>
+                            <button type="button" class="change-btn" id="changeBtn">Change Image</button>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="analyze-btn" id="analyzeBtn" disabled>
+                        <span class="btn-text">Analyze Image</span>
+                        <span class="btn-icon">🚀</span>
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Processing Pipeline Visualization -->
+        <section class="pipeline-section" id="pipelineSection" style="display: none;">
+            <h2>🔄 Processing Pipeline</h2>
+            <div class="pipeline-steps">
+                <div class="pipeline-step" id="step-resize">
+                    <div class="step-number">1</div>
+                    <div class="step-name">Resize</div>
+                </div>
+                <div class="pipeline-arrow">→</div>
+                
+                <div class="pipeline-step" id="step-grayscale">
+                    <div class="step-number">2</div>
+                    <div class="step-name">Grayscale</div>
+                </div>
+                <div class="pipeline-arrow">→</div>
+                
+                <div class="pipeline-step" id="step-denoise">
+                    <div class="step-number">3</div>
+                    <div class="step-name">Noise Removal</div>
+                </div>
+                <div class="pipeline-arrow">→</div>
+                
+                <div class="pipeline-step" id="step-threshold">
+                    <div class="step-number">4</div>
+                    <div class="step-name">Thresholding</div>
+                </div>
+                <div class="pipeline-arrow">→</div>
+                
+                <div class="pipeline-step" id="step-ocr">
+                    <div class="step-number">5</div>
+                    <div class="step-name">OCR</div>
+                </div>
+                <div class="pipeline-arrow">→</div>
+                
+                <div class="pipeline-step" id="step-nlp">
+                    <div class="step-number">6</div>
+                    <div class="step-name">NLP Correction</div>
+                </div>
+                <div class="pipeline-arrow">→</div>
+                
+                <div class="pipeline-step" id="step-risk">
+                    <div class="step-number">7</div>
+                    <div class="step-name">Risk Analysis</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Results Section -->
+        <section class="results-section" id="resultsSection" style="display: none;">
+            <h2>📋 Analysis Results</h2>
+            
+            <!-- Risk Score Cards -->
+            <div class="risk-cards">
+                <div class="risk-card" id="privacyCard">
+                    <div class="risk-icon">🔒</div>
+                    <h3>Privacy Risk</h3>
+                    <div class="risk-score" id="privacyScore">ANALYZING...</div>
+                    <div class="risk-details" id="privacyDetails"></div>
+                </div>
+                
+                <div class="risk-card" id="phishingCard">
+                    <div class="risk-icon">🎣</div>
+                    <h3>Phishing Risk</h3>
+                    <div class="risk-score" id="phishingScore">ANALYZING...</div>
+                    <div class="risk-details" id="phishingDetails"></div>
+                </div>
+                
+                <div class="risk-card" id="reputationCard">
+                    <div class="risk-icon">💬</div>
+                    <h3>Reputation Risk</h3>
+                    <div class="risk-score" id="reputationScore">ANALYZING...</div>
+                    <div class="risk-details" id="reputationDetails"></div>
+                </div>
+            </div>
+
+            <!-- Detailed Findings -->
+            <div class="findings-section">
+                <div class="findings-card">
+                    <h3>🔍 Detected Information</h3>
+                    <div class="extracted-text" id="extractedText"></div>
+                </div>
+                
+                <div class="findings-card">
+                    <h3>⚠️ PII Detected</h3>
+                    <div class="pii-list" id="piiList"></div>
+                </div>
+            </div>
+
+            <!-- Recommendations -->
+            <div class="recommendations-section">
+                <h3>💡 Actionable Recommendations</h3>
+                <div class="recommendations-list" id="recommendationsList"></div>
+            </div>
+
+            <!-- Pipeline Stage Images -->
+            <div class="pipeline-images" id="pipelineImages" style="display: none;">
+                <h3>🖼️ Processing Stages</h3>
+                <div class="image-grid" id="imageGrid"></div>
+            </div>
+        </section>
+
+        <!-- Loading Overlay -->
+        <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+            <div class="loading-content">
+                <div class="loader"></div>
+                <p>Analyzing your digital footprint...</p>
+                <p class="loading-step" id="loadingStep">Uploading image...</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

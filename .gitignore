@@ -1,0 +1,74 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+
+# Virtual Environment
+.venv/
+venv/
+env/
+ENV/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Machine Learning Models (large binary files - download separately)
+models/
+bert_ner_model/
+jigsaw_toxic/
+easyocr_finetuned/
+*.pth
+*.pkl
+*.pt
+
+# Training outputs and datasets
+runs/
+yolo_idcard_dataset/
+icdar_crops/
+indian_id_crops/
+
+# Uploaded files
+uploads/*
+!uploads/.gitkeep
+
+# Test outputs
+extracted_text.txt
+*_result.json
+ai_ml_test_report.json
+qr_debug_output.jpg
+test_qr_blurred_result.png
+
+# Synth/training data text files
+synth_text.txt
+icdar_texts.txt
+
+# Temporary/Debug files
+fix_patterns.py
+fix_regex.py
+test_aadhar.py
+test_ocr.py
+test_ocr_debug.py
+test_regex.py
+test_dual_ocr.py
+test_ocr_engines.py
+test_advanced_ocr.py
+check_qr_bboxes.py
+debug_face.py
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Large images
+test_image.jpg
+*.jpeg
+*.jpg
+*.png
